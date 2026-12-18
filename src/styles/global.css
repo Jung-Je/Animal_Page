@@ -173,6 +173,7 @@ main:focus {
   z-index: 50;
   background: rgb(255 255 255 / 0.96);
   border-bottom: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
 .masthead-inner {
