@@ -1,8 +1,9 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import RegionPicker from "../components/RegionPicker.jsx";
 import { Icon } from "../components/Art.jsx";
 import { PHOTOS } from "../data/photos.js";
 import { STATS, OFFICIAL_URL } from "../lib/data.js";
+import { useReveal, CountUp } from "../lib/motion.jsx";
 import { ORG, ACTIVITIES, SERVICES, ADOPT_KINDS, PROCESS, HOTEL_REGIONS, JOIN, FAQ } from "../data/org.js";
 
 const ACTIVITY_ICONS = ["shield", "heart", "home", "lifebuoy", "search", "leaf"];
@@ -38,12 +39,14 @@ function Contact({ onDark = false }) {
 }
 
 export default function Home() {
+  const scope = useRef(null);
   useEffect(() => {
     document.title = `${ORG.name} 소개`;
   }, []);
+  useReveal(scope);
 
   return (
-    <>
+    <div ref={scope}>
       <section className="hero">
         <div className="wrap hero-grid">
           <div className="hero-copy">
@@ -112,7 +115,7 @@ export default function Home() {
               </span>
               <div>
                 <strong>
-                  전국 <span className="num">{ORG.branches}</span>개 지부
+                  전국 <span className="num"><CountUp to={ORG.branches} /></span>개 지부
                 </strong>
                 <p>홈페이지 소개 기준입니다.</p>
               </div>
@@ -253,8 +256,28 @@ export default function Home() {
       <Section
         id="find"
         title="지역별 보호센터"
-        lead={`가까운 공공 동물보호센터도 찾아볼 수 있게 전국 ${STATS.regions}개 시·도의 센터 ${STATS.total}곳을 모았습니다. 동물보육원 지부가 아니라 국가동물보호정보시스템에 등록된 동물보호센터 목록입니다.`}
+        lead="가까운 공공 동물보호센터도 찾아볼 수 있게 국가동물보호정보시스템에 등록된 동물보호센터 목록을 모았습니다. 동물보육원 지부가 아닙니다."
       >
+        <dl className="stat-row">
+          <div>
+            <dt>시·도</dt>
+            <dd className="num">
+              <CountUp to={STATS.regions} />
+            </dd>
+          </div>
+          <div>
+            <dt>공공 보호센터</dt>
+            <dd className="num">
+              <CountUp to={STATS.total} />
+            </dd>
+          </div>
+          <div>
+            <dt>24시간 운영</dt>
+            <dd className="num">
+              <CountUp to={STATS.open24} />
+            </dd>
+          </div>
+        </dl>
         <RegionPicker label="지역을 눌러 센터 목록 보기" />
         <p className="note-center">
           가장 흔한 운영시간은 평일 <span className="num">{STATS.topHours}</span>(<span className="num">{STATS.topHoursCount}</span>
@@ -272,6 +295,6 @@ export default function Home() {
           <Contact onDark />
         </div>
       </section>
-    </>
+    </div>
   );
 }
