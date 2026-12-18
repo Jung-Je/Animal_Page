@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import RegionPicker from "../components/RegionPicker.jsx";
-import { HeroArt, Icon } from "../components/Art.jsx";
+import { Icon } from "../components/Art.jsx";
+import { PHOTOS } from "../data/photos.js";
 import { STATS, OFFICIAL_URL } from "../lib/data.js";
 import { ORG, ACTIVITIES, SERVICES, ADOPT_KINDS, PROCESS, HOTEL_REGIONS, JOIN, FAQ } from "../data/org.js";
 
@@ -56,7 +57,14 @@ export default function Home() {
             <p className="hero-note">전화 상담은 {ORG.phoneHours}, 카카오톡 상담은 24시간입니다.</p>
           </div>
           <div className="hero-visual">
-            <HeroArt />
+            <img
+              className="photo photo-hero"
+              src={PHOTOS.hero.src}
+              width={PHOTOS.hero.width}
+              height={PHOTOS.hero.height}
+              alt={PHOTOS.hero.alt}
+              fetchPriority="high"
+            />
           </div>
         </div>
       </section>
@@ -76,6 +84,14 @@ export default function Home() {
                 맺고 활동합니다.
               </p>
             </div>
+            <img
+              className="photo photo-about"
+              src={PHOTOS.shelter.src}
+              width={PHOTOS.shelter.width}
+              height={PHOTOS.shelter.height}
+              alt={PHOTOS.shelter.alt}
+              loading="lazy"
+            />
           </div>
           <ul className="facts">
             <li>
@@ -156,7 +172,7 @@ export default function Home() {
 
       <Section id="adopt" title="입양 안내" lead="가족을 기다리는 동물을 종류별로 소개합니다.">
         <div className="adopt-panel">
-          <div>
+          <div className="adopt-text">
             <p>
               마음에 드는 동물의 게시글에 적힌 담당자 연락처로 문의하면 입양이나 임시보호를 자세히 안내받을 수 있습니다.
               일부 동물은 양육비를 지원합니다.
@@ -166,10 +182,18 @@ export default function Home() {
                 <li key={k}>{k}</li>
               ))}
             </ul>
+            <a className="btn btn-white adopt-btn" href={ORG.site} target="_blank" rel="noreferrer">
+              입양 게시판 보러 가기
+            </a>
           </div>
-          <a className="btn btn-white" href={ORG.site} target="_blank" rel="noreferrer">
-            입양 게시판 보러 가기
-          </a>
+          <img
+            className="photo photo-adopt"
+            src={PHOTOS.adopt.src}
+            width={PHOTOS.adopt.width}
+            height={PHOTOS.adopt.height}
+            alt={PHOTOS.adopt.alt}
+            loading="lazy"
+          />
         </div>
       </Section>
 
