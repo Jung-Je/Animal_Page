@@ -241,13 +241,12 @@ export default function Home() {
       <Section
         id="find"
         title="지역별 보호센터"
-        lead={`가까운 공공 동물보호센터도 찾아볼 수 있게 전국 ${STATS.regions}개 시·도의 센터 ${STATS.total}곳을 모았습니다. 동물보육원 지부가 아니라 농림축산식품부 동물보호센터 정보를 바탕으로 한 목록입니다.`}
+        lead={`가까운 공공 동물보호센터도 찾아볼 수 있게 전국 ${STATS.regions}개 시·도의 센터 ${STATS.total}곳을 모았습니다. 동물보육원 지부가 아니라 국가동물보호정보시스템에 등록된 동물보호센터 목록입니다.`}
       >
         <RegionPicker label="지역을 눌러 센터 목록 보기" />
         <p className="note-center">
           가장 흔한 운영시간은 평일 <span className="num">{STATS.topHours}</span>(<span className="num">{STATS.topHoursCount}</span>
-          곳)이고, 24시간 여는 곳은 {STATS.open24}곳입니다. 이름으로 구분하면 보호센터·보호소 {STATS.shelter}곳, 동물병원 지정{" "}
-          {STATS.hospital}곳, 지자체 접수 {STATS.gov}곳입니다.
+          곳)이고, 24시간 여는 곳은 {STATS.open24}곳입니다. 공식 유형으로 보면 동물병원이 {STATS.hospital}곳이고, 구청·시청 등 지자체가 직접 받는 곳은 {STATS.gov}곳, 나머지 보호센터는 {STATS.shelter}곳입니다.
         </p>
       </Section>
 

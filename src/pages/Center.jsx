@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import CopyButton from "../components/CopyButton.jsx";
 import NotFound from "./NotFound.jsx";
-import { SHELTERS, byRegion, regionInfo, OFFICIAL_URL } from "../lib/data.js";
+import { SHELTERS, byRegion, regionInfo, locatedElsewhere, OFFICIAL_URL, SOURCE_URL } from "../lib/data.js";
 
 export const centerPath = (s) => `/center/${encodeURIComponent(s.key)}`;
 
@@ -19,7 +19,7 @@ export default function Center() {
   if (!s) return <NotFound />;
 
   const region = regionInfo(s.region);
-  const closed = s.closed ? s.closed.replace(/\s*휴무$/, "") : "공개된 휴무일 없음";
+  const elsewhere = locatedElsewhere(s);
   const others = byRegion(s.region)
     .filter((x) => x.key !== s.key)
     .slice(0, 4);
@@ -37,7 +37,7 @@ export default function Center() {
           <p className="hero-sub">
             {region.full} · {s.kind}
           </p>
-          <p className="hero-note">농림축산식품부 동물보호센터 정보를 바탕으로 한 안내입니다. 방문 전에 꼭 전화로 확인하세요.</p>
+          <p className="hero-note">국가동물보호정보시스템에 등록된 정보입니다. 방문 전에 꼭 전화로 확인하세요.</p>
         </div>
       </section>
 
@@ -47,25 +47,38 @@ export default function Center() {
           <dl className="detail-list">
             <div>
               <dt>주소</dt>
-              <dd>{s.address}</dd>
+              <dd>
+                {s.address}
+                {elsewhere ? <span className="detail-note">관할은 {region.full}이지만 소재지는 {elsewhere}입니다.</span> : null}
+              </dd>
             </div>
             <div>
               <dt>운영시간</dt>
               <dd>{s.hours || "확인 필요"}</dd>
             </div>
             <div>
-              <dt>휴무</dt>
-              <dd>{closed}</dd>
+              <dt>관할</dt>
+              <dd>{s.jurisdictions.join(", ")}</dd>
             </div>
             <div>
               <dt>보호 동물</dt>
-              <dd>{s.species || "확인 필요"}</dd>
+              <dd>{s.species.length ? s.species.join(", ") : "확인 필요"}</dd>
             </div>
             <div>
               <dt>전화</dt>
               <dd>{s.tel || "공개되지 않았어요"}</dd>
             </div>
+            {s.designated ? (
+              <div>
+                <dt>지정일</dt>
+                <dd>{s.designated}</dd>
+              </div>
+            ) : null}
           </dl>
+          <p className="detail-source">
+            출처: <a href={SOURCE_URL}>국가동물보호정보시스템 동물보호센터 안내</a>
+            {s.asOf ? `(자료 기준일 ${s.asOf})` : ""}
+          </p>
         </div>
 
         <aside className="detail-card detail-side" aria-labelledby="act-title">

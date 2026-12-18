@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import CopyButton from "../components/CopyButton.jsx";
 import RegionPicker from "../components/RegionPicker.jsx";
 import NotFound from "./NotFound.jsx";
-import { byRegion, regionInfo, OFFICIAL_URL, KIND_HOSPITAL, KIND_GOV, KIND_SHELTER } from "../lib/data.js";
+import { byRegion, regionInfo, locatedElsewhere, OFFICIAL_URL, KIND_HOSPITAL, KIND_GOV, KIND_SHELTER } from "../lib/data.js";
 
 const KINDS = [KIND_SHELTER, KIND_HOSPITAL, KIND_GOV];
 const SPECIES = ["개", "고양이"];
@@ -17,6 +17,7 @@ function CenterRow({ s }) {
         </h3>
         <p className="center-kind">{s.kind}</p>
         <p className="center-addr">{s.address}</p>
+        {locatedElsewhere(s) ? <p className="center-note">소재지는 {locatedElsewhere(s)}입니다.</p> : null}
       </div>
       <dl className="center-meta">
         <div>
@@ -24,12 +25,12 @@ function CenterRow({ s }) {
           <dd>{s.hours || "확인 필요"}</dd>
         </div>
         <div>
-          <dt>휴무</dt>
-          <dd>{s.closed ? s.closed.replace(/\s*휴무$/, "") : "공개된 휴무일 없음"}</dd>
+          <dt>관할</dt>
+          <dd>{s.jurisdictions.map((j) => j.split(" ").slice(1).join(" ") || j).join(", ")}</dd>
         </div>
         <div>
           <dt>보호 동물</dt>
-          <dd>{s.species || "확인 필요"}</dd>
+          <dd>{s.species.length ? s.species.join(", ") : "확인 필요"}</dd>
         </div>
       </dl>
       <div className="center-act">
@@ -107,7 +108,7 @@ export default function Region() {
           <p className="hero-sub">
             공공 동물보호센터 {all.length}곳. 가기 전에 전화로 운영시간과 보호 중인 동물을 확인하세요.
           </p>
-          <p className="hero-note">동물보육원 지부가 아니라 농림축산식품부 동물보호센터 정보를 바탕으로 한 목록입니다.</p>
+          <p className="hero-note">동물보육원 지부가 아니라 국가동물보호정보시스템에 등록된 동물보호센터 목록입니다.</p>
         </div>
       </section>
 
