@@ -1,66 +1,33 @@
 import { useEffect } from "react";
 import TearStrip from "../components/TearStrip.jsx";
-import { STATS, OFFICIAL_URL, KIND_HOSPITAL, KIND_GOV, KIND_SHELTER } from "../lib/data.js";
+import { STATS, OFFICIAL_URL } from "../lib/data.js";
+import {
+  ORG,
+  ACTIVITIES,
+  SERVICES,
+  ADOPT_KINDS,
+  PROCESS,
+  HOTEL_REGIONS,
+  JOIN,
+  FAQ,
+} from "../data/org.js";
 
-const SITUATIONS = [
-  [
-    "길에서 주인 없는 동물을 만났을 때",
-    "다쳤거나 주인을 찾지 못한 동물은 발견한 곳을 맡은 시·군·구청이나 지정 보호센터에 연락해 구조 여부를 확인합니다.",
-  ],
-  [
-    "반려동물을 잃어버렸을 때",
-    "잃어버린 곳에서 가까운 센터부터 보호 중인 동물이 있는지 묻습니다. 멀리 이동했을 수 있으니 이웃 시·군 센터까지 함께 확인하세요.",
-  ],
-  [
-    "입양할 동물을 찾을 때",
-    "센터에서 공고 중인 동물을 직접 만나 보고 입양 상담을 받을 수 있습니다. 입양 조건은 센터마다 다릅니다.",
-  ],
-  [
-    "더는 키울 수 없을 때",
-    "개인 파양을 받는지, 받는다면 어떤 조건인지는 센터마다 다릅니다. 데려가기 전에 먼저 전화로 문의하세요.",
-  ],
-];
-
-const ROLES = [
-  ["구조와 보호", "구조한 동물을 치료하고 센터 안에서 돌봅니다."],
-  ["공고와 반환", "보호 중인 동물을 공고하고, 주인이 나타나면 돌려보냅니다."],
-  ["입양 연결", "주인을 찾지 못한 동물은 새 가족을 만날 수 있도록 입양 절차로 이어 갑니다."],
-];
-
-const STEPS = [
-  ["전화로 문의", "보호 중인 동물이 있는지, 방문할 수 있는 시간이 언제인지 먼저 묻습니다."],
-  ["방문 예약", "휴무일과 운영시간이 센터마다 다릅니다. 가는 날짜와 시간을 정해 두세요."],
-  ["동물 확인", "센터에서 동물을 직접 만나 잃어버린 반려동물이 맞는지, 함께 지낼 수 있는지 살펴봅니다."],
-  ["상담과 서류", "신분 확인과 상담을 거치고, 입양이라면 센터가 정한 서류를 작성합니다."],
-  ["인계", "절차를 마치면 동물을 데려갑니다. 이후 안부를 묻는 센터도 있습니다."],
-];
-
-const FAQ = [
-  [
-    "동물병원이 센터 목록에 있는 이유는 무엇인가요?",
-    `지자체가 동물병원을 보호센터로 지정하는 경우가 있습니다. 이 목록에서는 ${STATS.hospital}곳이 동물병원입니다. 이름에 병원이 들어가 있어도 보호 중인 동물 문의를 받습니다.`,
-  ],
-  [
-    "방문하기 전에 꼭 전화해야 하나요?",
-    "네. 운영시간과 휴무일은 바뀔 수 있고, 예약을 받아야 들어갈 수 있는 곳도 있습니다. 전화로 확인한 뒤 가는 것이 안전합니다.",
-  ],
-  [
-    "전화번호가 없는 센터는 어떻게 하나요?",
-    `원본 자료에 번호가 가려져 있는 곳이 ${STATS.noTel}곳 있습니다. 해당 센터는 번호 대신 안내를 표시했고, 국가동물보호정보시스템에서 연락처를 찾을 수 있습니다.`,
-  ],
-  [
-    "입양 비용은 얼마인가요?",
-    "이 페이지에는 비용 정보가 없습니다. 입양 비용과 지원 여부는 센터와 지자체마다 다르니 문의할 때 함께 물어보세요.",
-  ],
-  [
-    "다른 지역 센터에도 문의할 수 있나요?",
-    "문의는 할 수 있지만, 구조와 공고는 보통 발견한 지역을 맡은 센터가 담당합니다. 잃어버린 동물을 찾는다면 이웃 지역 센터도 함께 확인해 보세요.",
-  ],
-];
+function Contact({ className = "" }) {
+  return (
+    <div className={`contact-actions ${className}`}>
+      <a className="btn" href={`tel:${ORG.phoneTel}`}>
+        전화 상담 {ORG.phone}
+      </a>
+      <a className="btn btn-quiet" href={ORG.kakao} target="_blank" rel="noreferrer">
+        카카오톡 상담 (24시간)
+      </a>
+    </div>
+  );
+}
 
 export default function Home() {
   useEffect(() => {
-    document.title = "가까운 동물보호센터 찾기";
+    document.title = `${ORG.name} 소개`;
   }, []);
 
   return (
@@ -68,23 +35,46 @@ export default function Home() {
       <section className="hero">
         <div className="wrap hero-inner">
           <h1 className="hero-title">
-            <span className="hero-line">동물을 만났거나 잃어버렸다면</span>
-            <span className="hero-line hl">가까운 센터에 먼저 전화하세요</span>
+            <span className="hero-line">{ORG.name}</span>
+            <span className="hero-line hl">머물 곳이 필요한 동물에게 새 가족이 생기기까지</span>
           </h1>
           <p className="hero-sub">
-            전국 {STATS.regions}개 시·도, 동물보호센터 {STATS.total}곳의 주소와 운영시간, 전화번호를 지역별로 모았습니다.
+            동물을 구조해 보호하고, 입양을 연결하고, 잃어버린 동물을 찾습니다. 홈페이지 기준으로 전국 {ORG.branches}개
+            지부가 있고, 전화와 카카오톡으로 상담을 받습니다.
           </p>
-        </div>
-        <div className="wrap">
-          <TearStrip />
+          <Contact />
+          <p className="hero-note">
+            전화 상담은 {ORG.phoneHours}, 카카오톡 상담은 24시간입니다.
+          </p>
         </div>
       </section>
 
-      <section id="situations" className="block">
+      <section id="about" className="block">
         <div className="wrap block-grid">
-          <h2 className="block-title">이럴 때 찾아가세요</h2>
+          <h2 className="block-title">단체 소개</h2>
+          <div className="prose">
+            <p>
+              한국 동물보육원 연합회는 보호가 필요한 동물을 구조해 안전하게 돌보고, 새 가족을 만날 수 있도록 입양을
+              연결하는 동물보호 단체입니다. {ORG.operator}가 운영합니다.
+            </p>
+            <p>
+              구조와 보호, 위탁 관리, 실종동물 수색, 동물 사체 처리, 현장 소독까지 동물과 관련된 일을 폭넓게 맡으며
+              동물과 보호자, 지역사회를 잇는 역할을 합니다. 반려동물을 주제로 한 강의도 하고, 여러 단체와 협약을 맺고
+              활동합니다.
+            </p>
+            <p>
+              홈페이지에서는 이곳을 "잠시 머무는 쉼터이자 새로운 출발"이라고 소개하며, 안락사 없는 동물 보호센터로
+              운영한다고 밝힙니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="activities" className="block">
+        <div className="wrap block-grid">
+          <h2 className="block-title">주요 활동</h2>
           <dl className="rows">
-            {SITUATIONS.map(([t, d]) => (
+            {ACTIVITIES.map(([t, d]) => (
               <div className="row" key={t}>
                 <dt>{t}</dt>
                 <dd>{d}</dd>
@@ -94,78 +84,95 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="role" className="block">
+      <section id="services" className="block">
         <div className="wrap block-grid">
-          <h2 className="block-title">센터가 하는 일</h2>
-          <div>
-            <dl className="rows">
-              {ROLES.map(([t, d]) => (
-                <div className="row" key={t}>
-                  <dt>{t}</dt>
-                  <dd>{d}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="aside">
-              운영 방식은 지역마다 다릅니다. 지자체가 직접 운영하는 곳도 있고, 협회나 동물병원에 맡기는 곳도 있습니다.
-            </p>
-          </div>
+          <h2 className="block-title">이럴 때 이용하세요</h2>
+          <dl className="rows">
+            {SERVICES.map(([when, name, d]) => (
+              <div className="row" key={name}>
+                <dt>
+                  {when}
+                  <span className="svc-name">{name}</span>
+                </dt>
+                <dd>{d}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
       <section id="process" className="block">
         <div className="wrap block-grid">
-          <h2 className="block-title">이용 순서</h2>
-          <ol className="steps">
-            {STEPS.map(([t, d], i) => (
-              <li key={t}>
-                <span className="step-no" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <div>
-                  <h3>{t}</h3>
-                  <p>{d}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <h2 className="block-title">입소는 이렇게 진행돼요</h2>
+          <div>
+            <ol className="steps">
+              {PROCESS.map(([t, d], i) => (
+                <li key={t}>
+                  <span className="step-no" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <h3>{t}</h3>
+                    <p>{d}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p className="aside">
+              입소 절차와 필요한 서류는 지부와 동물의 상태에 따라 달라집니다. 반드시 상담으로 확인하세요.
+            </p>
+          </div>
         </div>
       </section>
 
-      <section id="status" className="block">
+      <section id="adopt" className="block">
         <div className="wrap block-grid">
-          <h2 className="block-title">모은 센터의 현황</h2>
-          <div>
-            <p className="lead">
-              가장 흔한 운영시간은 평일 {STATS.topHours}이며 {STATS.topHoursCount}곳이 이렇게 엽니다. 24시간 문을 여는 곳은{" "}
-              {STATS.open24}곳이고, 일요일에 쉬는 곳은 {STATS.sundayClosed}곳입니다.
+          <h2 className="block-title">입양 안내</h2>
+          <div className="prose">
+            <p>
+              보호 중인 동물은 아래 종류로 나누어 소개합니다. 동물을 고른 뒤 게시글에 적힌 담당자에게 연락하면 입양이나
+              임시보호를 자세히 안내받을 수 있습니다. 일부 동물은 양육비를 지원합니다.
             </p>
-            <table className="table">
-              <caption>운영 주체별 센터 수 (이름으로 구분한 값이라 실제와 다를 수 있습니다)</caption>
-              <thead>
-                <tr>
-                  <th scope="col">구분</th>
-                  <th scope="col" className="num">
-                    센터 수
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">{KIND_SHELTER}·보호소</th>
-                  <td className="num">{STATS.shelter}</td>
-                </tr>
-                <tr>
-                  <th scope="row">{KIND_HOSPITAL} 지정</th>
-                  <td className="num">{STATS.hospital}</td>
-                </tr>
-                <tr>
-                  <th scope="row">{KIND_GOV} 직접 운영·접수</th>
-                  <td className="num">{STATS.gov}</td>
-                </tr>
-              </tbody>
-            </table>
+            <ul className="pills" aria-label="입양 동물 종류">
+              {ADOPT_KINDS.map((k) => (
+                <li key={k}>{k}</li>
+              ))}
+            </ul>
+            <p>
+              <a href={ORG.site}>동물보육원 홈페이지</a>의 입양 게시판에서 지금 가족을 기다리는 동물을 볼 수 있습니다.
+            </p>
           </div>
+        </div>
+      </section>
+
+      <section id="hotel" className="block">
+        <div className="wrap block-grid">
+          <h2 className="block-title">호텔링 가능 지역</h2>
+          <div>
+            <dl className="rows">
+              {HOTEL_REGIONS.map(([r, d]) => (
+                <div className="row row-tight" key={r}>
+                  <dt>{r}</dt>
+                  <dd>{d}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="aside">홈페이지 메뉴에 올라와 있는 지역입니다. 예약과 요금은 지부에 문의하세요.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="join" className="block">
+        <div className="wrap block-grid">
+          <h2 className="block-title">함께하기</h2>
+          <dl className="rows">
+            {JOIN.map(([t, d]) => (
+              <div className="row" key={t}>
+                <dt>{t}</dt>
+                <dd>{d}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
@@ -183,13 +190,33 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="block closing">
+      <section id="find" className="block">
+        <div className="wrap block-grid">
+          <h2 className="block-title">지역별 보호센터</h2>
+          <div>
+            <p className="lead">
+              가까운 공공 동물보호센터도 함께 찾아볼 수 있게 전국 {STATS.regions}개 시·도의 센터 {STATS.total}곳을
+              모았습니다. 동물보육원 지부가 아니라 농림축산식품부 동물보호센터 정보를 바탕으로 한 목록입니다.
+            </p>
+            <p className="aside">
+              가장 흔한 운영시간은 평일 {STATS.topHours}({STATS.topHoursCount}곳)이고, 24시간 여는 곳은 {STATS.open24}곳입니다.
+              이름으로 구분하면 보호센터·보호소 {STATS.shelter}곳, 동물병원 지정 {STATS.hospital}곳, 지자체 접수 {STATS.gov}곳입니다.
+            </p>
+          </div>
+        </div>
+        <div className="wrap">
+          <TearStrip />
+        </div>
+      </section>
+
+      <section id="contact" className="block closing">
         <div className="wrap closing-inner">
-          <h2 className="closing-title">지역을 골라 전화해 보세요</h2>
+          <h2 className="closing-title">상담이 필요하다면 먼저 연락하세요</h2>
           <p>
-            목록에 없는 센터나 최신 정보는 <a href={OFFICIAL_URL}>국가동물보호정보시스템</a>에서 확인할 수 있습니다.
+            동물의 종류, 나이, 건강 상태, 사는 지역을 알려 주시면 안내가 빠릅니다. 목록에 없는 공공 센터의 최신 정보는{" "}
+            <a href={OFFICIAL_URL}>국가동물보호정보시스템</a>에서 볼 수 있습니다.
           </p>
-          <TearStrip label="지역을 눌러 센터 목록 보기" />
+          <Contact className="on-dark" />
         </div>
       </section>
     </>

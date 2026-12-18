@@ -1,11 +1,12 @@
 import { Link, useLocation } from "react-router-dom";
 
 const SECTIONS = [
-  ["situations", "이럴 때"],
-  ["role", "센터가 하는 일"],
-  ["process", "이용 순서"],
-  ["status", "현황"],
-  ["faq", "자주 묻는 질문"],
+  ["about", "소개"],
+  ["activities", "주요 활동"],
+  ["services", "이용 안내"],
+  ["adopt", "입양"],
+  ["find", "지역별 센터"],
+  ["contact", "상담"],
 ];
 
 export default function Masthead() {
@@ -22,7 +23,7 @@ export default function Masthead() {
     <header className="masthead">
       <div className="wrap masthead-inner">
         <Link to="/" className="brand">
-          가까운 동물보호센터
+          동물보육원 소개
         </Link>
         <nav aria-label="페이지 안내" className="masthead-nav">
           {SECTIONS.map(([id, label]) =>

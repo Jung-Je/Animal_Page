@@ -122,8 +122,9 @@ export default function Region() {
         <div className="wrap">
           <h1 className="region-title">{info.full}</h1>
           <p className="hero-sub">
-            동물보호센터 {all.length}곳. 가기 전에 전화로 운영시간과 보호 중인 동물을 확인하세요.
+            공공 동물보호센터 {all.length}곳. 가기 전에 전화로 운영시간과 보호 중인 동물을 확인하세요.
           </p>
+          <p className="hero-note">동물보육원 지부가 아니라 농림축산식품부 동물보호센터 정보를 바탕으로 한 목록입니다.</p>
         </div>
       </section>
 
