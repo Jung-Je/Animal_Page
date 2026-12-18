@@ -1,4 +1,35 @@
+# 의존성과 빌드 결과
 node_modules
 dist
+dist-ssr
+
+# 환경 변수와 비밀 값
+.env
+.env.*
+!.env.example
+*.local
+
+# 로그
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Vite 캐시
+.vite
+vite.config.js.timestamp-*
+
+# 운영체제와 편집기
 .DS_Store
+Thumbs.db
+.idea
+.vscode/*
+!.vscode/extensions.json
+
+# Claude Code 개인 설정
+.claude/settings.local.json
+
+# Impeccable 디자인 도구의 개인 작업 파일 (PRODUCT.md는 커밋합니다)
 .impeccable/config.local.json
+.impeccable/hook.cache.json
