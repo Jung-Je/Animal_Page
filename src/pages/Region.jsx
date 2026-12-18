@@ -1,11 +1,14 @@
 import { useEffect, useMemo } from "react";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
 import RegionPicker from "../components/RegionPicker.jsx";
 import NotFound from "./NotFound.jsx";
 import { byRegion, regionInfo, locatedElsewhere, OFFICIAL_URL, KIND_HOSPITAL, KIND_GOV, KIND_SHELTER } from "../lib/data.js";
 
 const KINDS = [KIND_SHELTER, KIND_HOSPITAL, KIND_GOV];
 const SPECIES = ["개", "고양이"];
+
+// 광주와 전남이 합쳐지기 전 주소로 들어와도 길을 잃지 않게 한다.
+const MOVED = { 광주: "전남광주", 전남: "전남광주" };
 
 // "경상남도 김해시" → "김해시"
 const guOf = (j) => j.split(" ").slice(1).join(" ");
@@ -56,6 +59,7 @@ function CenterRow({ s }) {
 export default function Region() {
   const { key } = useParams();
   const info = regionInfo(key);
+  const moved = MOVED[key];
 
   // 필터를 주소에 담아 두면 상세 페이지에서 뒤로 와도 그대로 남는다.
   const [params, setParams] = useSearchParams();
@@ -93,6 +97,7 @@ export default function Region() {
     });
   }, [all, q, kinds, species, only24, gu]);
 
+  if (moved) return <Navigate to={`/region/${moved}`} replace />;
   if (!info) return <NotFound />;
 
   const toggle = (arr, name, v) => update({ [name]: arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v] });

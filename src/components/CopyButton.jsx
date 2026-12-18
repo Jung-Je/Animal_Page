@@ -1,11 +1,25 @@
 import { useState } from "react";
 
+// 보안 연결이 아니거나 권한이 막힌 환경에서는 예전 방식으로 한 번 더 시도한다.
 async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text);
     return true;
   } catch {
-    return false;
+    const box = document.createElement("textarea");
+    box.value = text;
+    box.setAttribute("readonly", "");
+    box.style.cssText = "position:fixed;top:0;left:0;opacity:0;";
+    document.body.appendChild(box);
+    box.select();
+    let done = false;
+    try {
+      done = document.execCommand("copy");
+    } catch {
+      done = false;
+    }
+    box.remove();
+    return done;
   }
 }
 
