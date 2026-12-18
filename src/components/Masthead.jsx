@@ -40,7 +40,7 @@ export default function Masthead() {
           )}
         </nav>
         {onHome ? (
-          <a className="btn btn-small masthead-cta" href={`tel:${ORG.phoneTel}`}>
+          <a className="btn btn-small masthead-cta" href={`tel:${ORG.phoneTel}`} aria-label="상담 전화 걸기">
             <Icon name="phone" size={16} />
             <span>상담 전화</span>
           </a>

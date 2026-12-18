@@ -1247,3 +1247,119 @@ p {
     display: none;
   }
 }
+
+/* 반응형 보정: 터치 영역, 태블릿 사진, 아주 좁은 화면, 가로로 돌린 폰 */
+.brand {
+  min-height: 44px;
+}
+@media (max-width: 920px) {
+  .crumbs {
+    gap: 4px 6px;
+    margin-bottom: 6px;
+  }
+  .crumbs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .crumbs [aria-current="page"] {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .photo-hero,
+  .photo-adopt {
+    aspect-ratio: 16 / 9;
+  }
+  .photo-hero {
+    object-position: 60% 45%;
+  }
+}
+@media (max-width: 680px) {
+  .masthead-nav a {
+    padding: 12px 10px 10px;
+  }
+  .masthead-nav {
+    gap: 6px;
+  }
+  .photo-hero {
+    aspect-ratio: 4 / 3;
+  }
+  .photo-adopt {
+    aspect-ratio: 16 / 10;
+  }
+}
+@media (max-width: 400px) {
+  .masthead-inner {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .brand {
+    min-width: 0;
+    font-size: 1rem;
+    gap: 8px;
+  }
+  .masthead-cta {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+  .masthead-cta span {
+    display: none;
+  }
+  .picker-grid {
+    gap: 8px;
+  }
+  .pick {
+    padding-inline: 4px;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .masthead {
+    position: static;
+  }
+  html {
+    scroll-padding-top: 12px;
+  }
+}
+
+@media (max-width: 920px) {
+  .btn-small {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 920px) {
+  .masthead-nav {
+    gap: 8px;
+  }
+  .masthead-nav a {
+    padding: 11px 9px;
+  }
+}
+@media (max-width: 680px) {
+  .masthead-nav a {
+    padding: 12px 10px 10px;
+  }
+}
+
+@media (max-width: 920px) {
+  .masthead-inner {
+    gap: 14px;
+  }
+  .brand,
+  .masthead-nav a,
+  .masthead-cta {
+    white-space: nowrap;
+  }
+  .masthead-nav {
+    gap: 2px;
+  }
+}
+@media (max-width: 400px) {
+  .masthead-inner {
+    gap: 12px;
+  }
+}
