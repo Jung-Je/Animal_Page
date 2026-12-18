@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import { HashRouter, Routes, Route, useLocation } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import { HashRouter, Routes, Route, useLocation, useNavigationType } from "react-router-dom";
 import Masthead from "./components/Masthead.jsx";
 import Footer from "./components/Footer.jsx";
 import Home from "./pages/Home.jsx";
@@ -7,11 +7,25 @@ import Region from "./pages/Region.jsx";
 import Center from "./pages/Center.jsx";
 import NotFound from "./pages/NotFound.jsx";
 
+// 새 페이지로 가면 맨 위로, 뒤로 가기면 떠나기 전 위치로 돌아온다.
+const positions = new Map();
+
 function ScrollReset() {
-  const { pathname } = useLocation();
+  const { key } = useLocation();
+  const type = useNavigationType();
+  const current = useRef(key);
+  current.current = key;
+
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    const save = () => positions.set(current.current, window.scrollY);
+    window.addEventListener("scroll", save, { passive: true });
+    return () => window.removeEventListener("scroll", save);
+  }, []);
+
+  useEffect(() => {
+    const y = type === "POP" ? positions.get(key) || 0 : 0;
+    window.scrollTo(0, y);
+  }, [key, type]);
   return null;
 }
 

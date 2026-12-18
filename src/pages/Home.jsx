@@ -55,6 +55,18 @@ export default function Home() {
             </p>
             <Contact />
             <p className="hero-note">전화 상담은 {ORG.phoneHours}, 카카오톡 상담은 24시간입니다.</p>
+            <p className="hero-find">
+              가까운 공공 동물보호센터를 찾고 계신가요?{" "}
+              <a
+                href="#find"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById("find")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }}
+              >
+                지역별 보호센터 찾기
+              </a>
+            </p>
           </div>
           <div className="hero-visual">
             <img
@@ -131,10 +143,10 @@ export default function Home() {
         <ul className="cards">
           {ACTIVITIES.map(([t, d], i) => (
             <li className="card" key={t}>
-              <span className="card-icon">
-                <Icon name={ACTIVITY_ICONS[i]} size={26} />
-              </span>
-              <h3>{t}</h3>
+              <h3>
+                <Icon name={ACTIVITY_ICONS[i]} size={24} />
+                {t}
+              </h3>
               <p>{d}</p>
             </li>
           ))}
@@ -212,10 +224,10 @@ export default function Home() {
         <ul className="cards cards-3">
           {JOIN.map(([t, d], i) => (
             <li className="card" key={t}>
-              <span className="card-icon">
-                <Icon name={JOIN_ICONS[i]} size={26} />
-              </span>
-              <h3>{t}</h3>
+              <h3>
+                <Icon name={JOIN_ICONS[i]} size={24} />
+                {t}
+              </h3>
               <p>{d}</p>
             </li>
           ))}
@@ -246,7 +258,7 @@ export default function Home() {
         <RegionPicker label="지역을 눌러 센터 목록 보기" />
         <p className="note-center">
           가장 흔한 운영시간은 평일 <span className="num">{STATS.topHours}</span>(<span className="num">{STATS.topHoursCount}</span>
-          곳)이고, 24시간 여는 곳은 {STATS.open24}곳입니다. 공식 유형으로 보면 동물병원이 {STATS.hospital}곳이고, 구청·시청 등 지자체가 직접 받는 곳은 {STATS.gov}곳, 나머지 보호센터는 {STATS.shelter}곳입니다.
+          곳)이고, 24시간 여는 곳은 {STATS.open24}곳입니다. 공식 유형으로 보면 동물병원이 {STATS.hospital}곳이고, 구청·시청 등 지자체가 직접 받는 곳은 {STATS.gov}곳, 나머지 보호소·단체는 {STATS.shelter}곳입니다.
         </p>
       </Section>
 

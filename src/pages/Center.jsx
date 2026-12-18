@@ -20,8 +20,11 @@ export default function Center() {
 
   const region = regionInfo(s.region);
   const elsewhere = locatedElsewhere(s);
+  // 같은 담당 지역의 센터를 먼저 보여 준다.
+  const shares = (x) => x.jurisdictions.some((j) => s.jurisdictions.includes(j));
   const others = byRegion(s.region)
     .filter((x) => x.key !== s.key)
+    .sort((a, b) => Number(shares(b)) - Number(shares(a)))
     .slice(0, 4);
 
   return (
@@ -49,7 +52,7 @@ export default function Center() {
               <dt>주소</dt>
               <dd>
                 {s.address}
-                {elsewhere ? <span className="detail-note">관할은 {region.full}이지만 소재지는 {elsewhere}입니다.</span> : null}
+                {elsewhere ? <span className="detail-note">담당 지역은 {region.full}이지만 소재지는 {elsewhere}입니다.</span> : null}
               </dd>
             </div>
             <div>
@@ -57,7 +60,7 @@ export default function Center() {
               <dd>{s.hours || "확인 필요"}</dd>
             </div>
             <div>
-              <dt>관할</dt>
+              <dt>담당 지역</dt>
               <dd>{s.jurisdictions.join(", ")}</dd>
             </div>
             <div>
@@ -97,7 +100,7 @@ export default function Center() {
               </p>
             )}
             <a className="btn btn-quiet" href={mapUrl(s)} target="_blank" rel="noreferrer">
-              네이버 지도에서 위치 보기
+              네이버 지도에서 보기 (새 창)
             </a>
             <CopyButton value={s.address} name={`${s.name} 주소`} label="주소 복사" />
           </div>

@@ -28,7 +28,7 @@ export default function Masthead() {
           </span>
           동물보육원 소개
         </Link>
-        <nav aria-label="페이지 안내" className="masthead-nav">
+        <nav aria-label="페이지 안내" className={onHome ? "masthead-nav" : "masthead-nav is-sub"}>
           {onHome ? (
             SECTIONS.map(([id, label]) => (
               <a key={id} href={`#${id}`} onClick={go(id)}>
@@ -39,10 +39,12 @@ export default function Masthead() {
             <Link to="/">처음으로</Link>
           )}
         </nav>
-        <a className="btn btn-small masthead-cta" href={`tel:${ORG.phoneTel}`}>
-          <Icon name="phone" size={16} />
-          <span>상담 전화</span>
-        </a>
+        {onHome ? (
+          <a className="btn btn-small masthead-cta" href={`tel:${ORG.phoneTel}`}>
+            <Icon name="phone" size={16} />
+            <span>상담 전화</span>
+          </a>
+        ) : null}
       </div>
     </header>
   );

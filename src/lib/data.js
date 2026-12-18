@@ -46,7 +46,7 @@ const ADDRESS_SIDO = {
 
 export const KIND_HOSPITAL = "동물병원";
 export const KIND_GOV = "지자체";
-export const KIND_SHELTER = "보호센터";
+export const KIND_SHELTER = "보호소·단체";
 
 // 공식 자료의 센터 유형이 동물병원이면 동물병원, 이름에 구청·시청 등이 들어가면 지자체로 본다.
 function kindOf(s) {

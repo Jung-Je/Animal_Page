@@ -252,6 +252,14 @@ main:focus {
   font-size: 0.93rem;
   color: var(--muted);
 }
+.hero-find {
+  margin-top: 18px;
+  font-weight: 500;
+}
+.hero-find a {
+  color: var(--blue);
+  font-weight: 700;
+}
 .contact-actions {
   display: flex;
   flex-wrap: wrap;
@@ -363,8 +371,7 @@ main:focus {
   font-size: 0.93rem;
   color: var(--muted);
 }
-.fact-icon,
-.card-icon {
+.fact-icon {
   display: grid;
   place-items: center;
   width: 52px;
@@ -390,20 +397,18 @@ main:focus {
   background: var(--tint);
   box-shadow: none;
 }
-.sec-white .card .card-icon {
-  background: var(--white);
-}
-.card-icon {
-  width: 56px;
-  height: 56px;
-  margin-bottom: 18px;
-  background: var(--tint);
-}
 .card h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   color: var(--navy);
   font-size: 1.15rem;
   font-weight: 700;
   line-height: 1.4;
+}
+.card h3 svg {
+  flex: none;
+  color: var(--blue);
 }
 .card p {
   margin-top: 8px;
@@ -730,7 +735,8 @@ a.pick:hover {
 }
 .filters {
   display: grid;
-  gap: 18px;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 18px 24px;
   padding: 24px;
   margin-bottom: 20px;
   background: var(--tint);
@@ -739,7 +745,7 @@ a.pick:hover {
 .field {
   display: grid;
   gap: 6px;
-  max-width: 28rem;
+  align-content: start;
   font-weight: 700;
   color: var(--navy);
 }
@@ -760,6 +766,12 @@ a.pick:hover {
 .field input::placeholder {
   color: var(--muted);
 }
+.filter-chips {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 36px;
+}
 .filters fieldset {
   display: flex;
   flex-wrap: wrap;
@@ -771,7 +783,8 @@ a.pick:hover {
 }
 .filters legend {
   float: left;
-  width: 5.5rem;
+  width: auto;
+  margin-right: 6px;
   padding: 0;
   font-weight: 700;
   color: var(--navy);
@@ -789,8 +802,10 @@ a.pick:hover {
   cursor: pointer;
 }
 .chip span {
-  display: inline-block;
-  padding: 6px 16px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 18px;
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -873,7 +888,7 @@ a.pick:hover {
 }
 .center-meta div {
   display: grid;
-  grid-template-columns: 5rem 1fr;
+  grid-template-columns: 5.5rem 1fr;
   gap: 8px;
 }
 .center-meta dt {
@@ -894,9 +909,15 @@ a.pick:hover {
   font-family: var(--num);
   font-weight: 700;
 }
-.center-act .btn-quiet {
-  font-family: var(--body);
-  font-weight: 500;
+.text-link {
+  align-self: center;
+  padding: 8px 4px;
+  color: var(--blue);
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+.text-link:hover {
+  color: var(--blue-dark);
 }
 .no-tel {
   max-width: 14em;
@@ -925,6 +946,7 @@ a.pick:hover {
 }
 .footer-inner > * {
   max-width: 56rem;
+  text-wrap: pretty;
 }
 .footer a {
   color: var(--white);
@@ -980,8 +1002,22 @@ a.pick:hover {
 }
 
 @media (max-width: 680px) {
+  .masthead-inner {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
   .masthead-nav {
-    display: none;
+    order: 3;
+    flex: 1 0 100%;
+    gap: 22px;
+    margin: 0 -18px;
+    padding: 0 18px;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+  .masthead-nav a {
+    padding: 10px 0 8px;
   }
   .sec {
     padding: 60px 0;
@@ -995,6 +1031,10 @@ a.pick:hover {
   .cards,
   .hotel {
     grid-template-columns: 1fr;
+  }
+  .filters {
+    grid-template-columns: 1fr;
+    padding: 20px;
   }
   .filters legend {
     float: none;
@@ -1024,17 +1064,6 @@ a.pick:hover {
 }
 
 /* 센터 상세 */
-.center-name a {
-  color: inherit;
-  text-decoration: none;
-}
-.center-name a:hover {
-  color: var(--blue);
-  text-decoration: underline;
-}
-.center-act .btn-quiet {
-  font-family: var(--body);
-}
 .crumbs {
   display: flex;
   flex-wrap: wrap;
@@ -1168,4 +1197,53 @@ a.pick:hover {
 }
 .detail-source a {
   color: var(--blue);
+}
+
+.crumbs [aria-current="page"] {
+  color: var(--text);
+  font-weight: 500;
+}
+.field-select {
+  display: grid;
+  gap: 6px;
+}
+.field-select span {
+  font-weight: 700;
+  color: var(--navy);
+}
+.field-select select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  font: inherit;
+  color: var(--text);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+p {
+  text-wrap: pretty;
+}
+.hero-title,
+.region-title,
+.sec-head h2 {
+  text-wrap: balance;
+}
+@media (max-width: 680px) {
+  .masthead-inner {
+    min-height: 60px;
+  }
+  .center-act {
+    align-items: center;
+    gap: 6px 16px;
+  }
+  .center-act .btn {
+    flex: 1 1 11rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .masthead-nav.is-sub {
+    display: none;
+  }
 }

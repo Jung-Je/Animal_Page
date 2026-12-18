@@ -1,6 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
-import { Link, useParams } from "react-router-dom";
-import CopyButton from "../components/CopyButton.jsx";
+import { useEffect, useMemo } from "react";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import RegionPicker from "../components/RegionPicker.jsx";
 import NotFound from "./NotFound.jsx";
 import { byRegion, regionInfo, locatedElsewhere, OFFICIAL_URL, KIND_HOSPITAL, KIND_GOV, KIND_SHELTER } from "../lib/data.js";
@@ -8,13 +7,16 @@ import { byRegion, regionInfo, locatedElsewhere, OFFICIAL_URL, KIND_HOSPITAL, KI
 const KINDS = [KIND_SHELTER, KIND_HOSPITAL, KIND_GOV];
 const SPECIES = ["개", "고양이"];
 
+// "경상남도 김해시" → "김해시"
+const guOf = (j) => j.split(" ").slice(1).join(" ");
+const guList = (s) => [...new Set(s.jurisdictions.map(guOf).filter(Boolean))];
+
 function CenterRow({ s }) {
+  const detail = `/center/${encodeURIComponent(s.key)}`;
   return (
     <li className="center">
       <div className="center-main">
-        <h3 className="center-name">
-          <Link to={`/center/${encodeURIComponent(s.key)}`}>{s.name}</Link>
-        </h3>
+        <h3 className="center-name">{s.name}</h3>
         <p className="center-kind">{s.kind}</p>
         <p className="center-addr">{s.address}</p>
         {locatedElsewhere(s) ? <p className="center-note">소재지는 {locatedElsewhere(s)}입니다.</p> : null}
@@ -25,8 +27,8 @@ function CenterRow({ s }) {
           <dd>{s.hours || "확인 필요"}</dd>
         </div>
         <div>
-          <dt>관할</dt>
-          <dd>{s.jurisdictions.map((j) => j.split(" ").slice(1).join(" ") || j).join(", ")}</dd>
+          <dt>담당 지역</dt>
+          <dd>{guList(s).join(", ") || "확인 필요"}</dd>
         </div>
         <div>
           <dt>보호 동물</dt>
@@ -35,19 +37,15 @@ function CenterRow({ s }) {
       </dl>
       <div className="center-act">
         {s.tel ? (
-          <>
-            <a className="btn" href={`tel:${s.tel}`}>
-              {s.tel}
-            </a>
-            <CopyButton value={s.tel} name={`${s.name} 전화번호`} />
-          </>
+          <a className="btn" href={`tel:${s.tel}`} aria-label={`${s.name}에 전화하기 ${s.tel}`}>
+            {s.tel}
+          </a>
         ) : (
           <p className="no-tel">
-            전화번호가 공개되지 않았어요.{" "}
-            <a href={OFFICIAL_URL}>국가동물보호정보시스템에서 찾기</a>
+            전화번호가 공개되지 않았어요. <a href={OFFICIAL_URL}>국가동물보호정보시스템에서 찾기</a>
           </p>
         )}
-        <Link className="btn btn-quiet" to={`/center/${encodeURIComponent(s.key)}`}>
+        <Link className="text-link" to={detail} aria-label={`${s.name} 자세히 보기`}>
           자세히 보기
         </Link>
       </div>
@@ -59,24 +57,29 @@ export default function Region() {
   const { key } = useParams();
   const info = regionInfo(key);
 
-  const [q, setQ] = useState("");
-  const [kinds, setKinds] = useState([]);
-  const [species, setSpecies] = useState([]);
-  const [only24, setOnly24] = useState(false);
-
-  // 지역이 바뀌면 필터를 비운다
-  useEffect(() => {
-    setQ("");
-    setKinds([]);
-    setSpecies([]);
-    setOnly24(false);
-  }, [key]);
+  // 필터를 주소에 담아 두면 상세 페이지에서 뒤로 와도 그대로 남는다.
+  const [params, setParams] = useSearchParams();
+  const q = params.get("q") || "";
+  const kinds = (params.get("kind") || "").split(",").filter(Boolean);
+  const species = (params.get("sp") || "").split(",").filter(Boolean);
+  const only24 = params.get("h24") === "1";
+  const gu = params.get("gu") || "";
+  const update = (changes) => {
+    const next = new URLSearchParams(params);
+    for (const [k, v] of Object.entries(changes)) {
+      if (v === "" || v === false || (Array.isArray(v) && !v.length)) next.delete(k);
+      else next.set(k, Array.isArray(v) ? v.join(",") : v === true ? "1" : v);
+    }
+    setParams(next, { replace: true });
+  };
 
   useEffect(() => {
     if (info) document.title = `${info.full} 동물보호센터 | 가까운 동물보호센터 찾기`;
   }, [info]);
 
   const all = useMemo(() => (info ? byRegion(key) : []), [info, key]);
+
+  const guOptions = useMemo(() => [...new Set(all.flatMap(guList))].sort((a, b) => a.localeCompare(b, "ko")), [all]);
 
   const list = useMemo(() => {
     const needle = q.trim();
@@ -85,25 +88,26 @@ export default function Region() {
       if (kinds.length && !kinds.includes(s.kind)) return false;
       if (species.length && !species.every((sp) => s.speciesList.includes(sp))) return false;
       if (only24 && !s.open24) return false;
+      if (gu && !guList(s).includes(gu)) return false;
       return true;
     });
-  }, [all, q, kinds, species, only24]);
+  }, [all, q, kinds, species, only24, gu]);
 
   if (!info) return <NotFound />;
 
-  const toggle = (arr, setArr, v) => setArr(arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
-  const dirty = q || kinds.length || species.length || only24;
-  const reset = () => {
-    setQ("");
-    setKinds([]);
-    setSpecies([]);
-    setOnly24(false);
-  };
+  const toggle = (arr, name, v) => update({ [name]: arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v] });
+  const dirty = q || kinds.length || species.length || only24 || gu;
+  const reset = () => setParams({}, { replace: true });
 
   return (
     <>
       <section className="region-head">
         <div className="wrap">
+          <nav className="crumbs" aria-label="현재 위치">
+            <Link to="/">처음으로</Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{info.full}</span>
+          </nav>
           <h1 className="region-title">{info.full}</h1>
           <p className="hero-sub">
             공공 동물보호센터 {all.length}곳. 가기 전에 전화로 운영시간과 보호 중인 동물을 확인하세요.
@@ -123,35 +127,55 @@ export default function Region() {
             <input
               type="search"
               value={q}
-              onChange={(e) => setQ(e.target.value)}
+              onChange={(e) => update({ q: e.target.value })}
               placeholder="예: 강동구, 동물병원"
               autoComplete="off"
             />
           </label>
 
-          <fieldset>
-            <legend>구분</legend>
-            {KINDS.map((k) => (
-              <label key={k} className="chip">
-                <input type="checkbox" checked={kinds.includes(k)} onChange={() => toggle(kinds, setKinds, k)} />
-                <span>{k}</span>
-              </label>
-            ))}
-          </fieldset>
-
-          <fieldset>
-            <legend>보호 동물</legend>
-            {SPECIES.map((k) => (
-              <label key={k} className="chip">
-                <input type="checkbox" checked={species.includes(k)} onChange={() => toggle(species, setSpecies, k)} />
-                <span>{k}</span>
-              </label>
-            ))}
-            <label className="chip">
-              <input type="checkbox" checked={only24} onChange={(e) => setOnly24(e.target.checked)} />
-              <span>24시간 운영</span>
+          {guOptions.length > 2 ? (
+            <label className="field field-select">
+              <span>담당 지역</span>
+              <select value={gu} onChange={(e) => update({ gu: e.target.value })}>
+                <option value="">전체</option>
+                {guOptions.map((g) => (
+                  <option key={g} value={g}>
+                    {g}
+                  </option>
+                ))}
+              </select>
             </label>
-          </fieldset>
+          ) : null}
+
+          <div className="filter-chips">
+            <fieldset>
+              <legend>구분</legend>
+              {KINDS.map((k) => (
+                <label key={k} className="chip">
+                  <input type="checkbox" checked={kinds.includes(k)} onChange={() => toggle(kinds, "kind", k)} />
+                  <span>{k}</span>
+                </label>
+              ))}
+            </fieldset>
+
+            <fieldset>
+              <legend>보호 동물</legend>
+              {SPECIES.map((k) => (
+                <label key={k} className="chip">
+                  <input type="checkbox" checked={species.includes(k)} onChange={() => toggle(species, "sp", k)} />
+                  <span>{k}</span>
+                </label>
+              ))}
+            </fieldset>
+
+            <fieldset>
+              <legend>운영</legend>
+              <label className="chip">
+                <input type="checkbox" checked={only24} onChange={(e) => update({ h24: e.target.checked })} />
+                <span>24시간 운영</span>
+              </label>
+            </fieldset>
+          </div>
         </form>
 
         <p className="result-count" role="status" aria-live="polite">
