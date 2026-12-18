@@ -28,13 +28,13 @@ export function useReveal(scopeRef) {
     if (!root || prefersReducedMotion() || !("IntersectionObserver" in window)) return;
 
     const items = [...root.querySelectorAll(REVEAL_TARGETS.join(","))];
-    // 같은 묶음 안에서는 순서대로 조금씩 늦게 나타난다(최대 4칸)
+    // 같은 묶음 안에서는 순서대로 조금씩 늦게 나타난다(최대 3칸)
     const seen = new Map();
     items.forEach((el) => {
       const group = el.parentElement;
       const n = seen.get(group) || 0;
       seen.set(group, n + 1);
-      el.style.setProperty("--reveal-delay", `${Math.min(n, 4) * 70}ms`);
+      el.style.setProperty("--reveal-delay", `${Math.min(n, 3) * 40}ms`);
       el.setAttribute("data-reveal", "");
     });
 
@@ -48,10 +48,10 @@ export function useReveal(scopeRef) {
           // 나타나는 동안만 지연·전환을 쓰고, 끝나면 거둔다
           const finish = () => el.getAttribute("data-reveal") === "in" && el.setAttribute("data-reveal", "done");
           el.addEventListener("transitionend", finish, { once: true });
-          setTimeout(finish, 1200);
+          setTimeout(finish, 800);
         });
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0 },
+      { rootMargin: "0px 0px 6% 0px", threshold: 0 },
     );
     items.forEach((el) => io.observe(el));
 
@@ -66,7 +66,7 @@ export function useReveal(scopeRef) {
 }
 
 // 숫자가 화면에 보이면 0에서 목표 값까지 올라간다.
-export function CountUp({ to, duration = 1100 }) {
+export function CountUp({ to, duration = 700 }) {
   const ref = useRef(null);
   const [value, setValue] = useState(to);
 
