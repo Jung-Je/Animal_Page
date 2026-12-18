@@ -33,7 +33,7 @@ export default function TearStrip({ current = null, label = "지역을 눌러 �
               {isCurrent ? (
                 <span className="tab-body" aria-current="page">
                   <span className="tab-name">{r.key}</span>
-                  <span className="tab-count">지금 보는 곳</span>
+                  <span className="tab-count">여기</span>
                 </span>
               ) : (
                 <Link

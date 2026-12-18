@@ -213,9 +213,10 @@ main:focus {
   letter-spacing: 0.02em;
 }
 .tab-count {
-  writing-mode: vertical-rl;
-  font-size: 0.85rem;
+  font-size: 1rem;
   font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 a.tab-body:hover {
