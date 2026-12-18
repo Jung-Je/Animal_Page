@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
-import TearStrip from "../components/TearStrip.jsx";
+import RegionPicker from "../components/RegionPicker.jsx";
 import NotFound from "./NotFound.jsx";
 import { byRegion, regionInfo, OFFICIAL_URL, KIND_HOSPITAL, KIND_GOV, KIND_SHELTER } from "../lib/data.js";
 
@@ -195,9 +195,12 @@ export default function Region() {
         )}
       </section>
 
-      <section className="block closing">
-        <div className="wrap closing-inner">
-          <TearStrip current={key} label="다른 지역 센터 보기" />
+      <section className="sec sec-tint">
+        <div className="wrap">
+          <header className="sec-head">
+            <h2>다른 지역 센터 보기</h2>
+          </header>
+          <RegionPicker current={key} />
         </div>
       </section>
     </>

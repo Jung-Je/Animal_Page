@@ -35,6 +35,9 @@ Reference structure (observed on kanimal.org, 2026-12-18):
 - Scraped copy and structure of kanimal.org (homepage, 입소안내) in this session; not stored in the repo.
 - No photos, logos, or supplied center materials in the project folder. Do not fabricate testimonials, statistics, or photos.
 
+## Brand Commitments
+Visual direction pinned by the user (2026-12-18): similar mood to kanimal.org, meaning white ground, blue (#005CA1) as the main color, deep red (#9E1B1B) as accent, soft rounded forms. Not the earlier flyer look. Avoid very heavy display type. Images are authored SVG illustrations until real photos are supplied.
+
 ## Product Principles
 - Structure follows the reference's detail-page flow: reassure, explain, show the process, answer questions, then offer a way to contact.
 - Every center shown is real and sourced; nothing invented about it.

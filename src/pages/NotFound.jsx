@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import TearStrip from "../components/TearStrip.jsx";
+import RegionPicker from "../components/RegionPicker.jsx";
 
 export default function NotFound() {
   return (
@@ -12,7 +12,7 @@ export default function NotFound() {
             처음으로
           </Link>
         </p>
-        <TearStrip />
+        <RegionPicker />
       </div>
     </section>
   );

@@ -1,4 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
+import { Icon } from "./Art.jsx";
+import { ORG } from "../data/org.js";
 
 const SECTIONS = [
   ["about", "소개"],
@@ -6,7 +8,6 @@ const SECTIONS = [
   ["services", "이용 안내"],
   ["adopt", "입양"],
   ["find", "지역별 센터"],
-  ["contact", "상담"],
 ];
 
 export default function Masthead() {
@@ -14,7 +15,6 @@ export default function Masthead() {
   const onHome = pathname === "/";
 
   const go = (id) => (e) => {
-    if (!onHome) return; // 다른 페이지에서는 홈으로 이동한 뒤 직접 찾는다
     e.preventDefault();
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
@@ -23,18 +23,26 @@ export default function Masthead() {
     <header className="masthead">
       <div className="wrap masthead-inner">
         <Link to="/" className="brand">
+          <span className="brand-mark">
+            <Icon name="paw" size={20} />
+          </span>
           동물보육원 소개
         </Link>
         <nav aria-label="페이지 안내" className="masthead-nav">
-          {SECTIONS.map(([id, label]) =>
-            onHome ? (
+          {onHome ? (
+            SECTIONS.map(([id, label]) => (
               <a key={id} href={`#${id}`} onClick={go(id)}>
                 {label}
               </a>
-            ) : null
+            ))
+          ) : (
+            <Link to="/">처음으로</Link>
           )}
-          {!onHome && <Link to="/">처음으로</Link>}
         </nav>
+        <a className="btn btn-small masthead-cta" href={`tel:${ORG.phoneTel}`}>
+          <Icon name="phone" size={16} />
+          <span>상담 전화</span>
+        </a>
       </div>
     </header>
   );
