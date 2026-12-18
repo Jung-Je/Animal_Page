@@ -611,17 +611,12 @@ main:focus {
 }
 .picker-grid {
   display: grid;
-  grid-template-columns: repeat(9, minmax(0, 1fr));
+  grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 10px;
 }
 @media (max-width: 920px) {
   .picker-grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-}
-@media (max-width: 680px) {
-  .picker-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 .pick {
@@ -1155,4 +1150,22 @@ a.pick:hover {
 
 .detail-act .no-tel {
   max-width: none;
+}
+
+.center-note,
+.detail-note {
+  margin-top: 4px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.detail-note {
+  display: block;
+}
+.detail-source {
+  margin-top: 18px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.detail-source a {
+  color: var(--blue);
 }
