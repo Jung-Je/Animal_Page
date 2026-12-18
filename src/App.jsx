@@ -4,6 +4,7 @@ import Masthead from "./components/Masthead.jsx";
 import Footer from "./components/Footer.jsx";
 import Home from "./pages/Home.jsx";
 import Region from "./pages/Region.jsx";
+import Center from "./pages/Center.jsx";
 import NotFound from "./pages/NotFound.jsx";
 
 function ScrollReset() {
@@ -26,6 +27,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/region/:key" element={<Region />} />
+          <Route path="/center/:key" element={<Center />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

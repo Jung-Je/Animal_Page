@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
+import CopyButton from "../components/CopyButton.jsx";
 import RegionPicker from "../components/RegionPicker.jsx";
 import NotFound from "./NotFound.jsx";
 import { byRegion, regionInfo, OFFICIAL_URL, KIND_HOSPITAL, KIND_GOV, KIND_SHELTER } from "../lib/data.js";
@@ -7,34 +8,13 @@ import { byRegion, regionInfo, OFFICIAL_URL, KIND_HOSPITAL, KIND_GOV, KIND_SHELT
 const KINDS = [KIND_SHELTER, KIND_HOSPITAL, KIND_GOV];
 const SPECIES = ["개", "고양이"];
 
-async function copyText(text) {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-function CopyButton({ value, name }) {
-  const [state, setState] = useState("idle");
-  const onClick = async () => {
-    const ok = await copyText(value);
-    setState(ok ? "done" : "fail");
-    window.setTimeout(() => setState("idle"), 1800);
-  };
-  return (
-    <button type="button" className="btn btn-quiet" onClick={onClick} aria-label={`${name} 전화번호 복사`}>
-      {state === "done" ? "복사했어요" : state === "fail" ? "복사하지 못했어요" : "번호 복사"}
-    </button>
-  );
-}
-
-function Center({ s }) {
+function CenterRow({ s }) {
   return (
     <li className="center">
       <div className="center-main">
-        <h3 className="center-name">{s.name}</h3>
+        <h3 className="center-name">
+          <Link to={`/center/${encodeURIComponent(s.key)}`}>{s.name}</Link>
+        </h3>
         <p className="center-kind">{s.kind}</p>
         <p className="center-addr">{s.address}</p>
       </div>
@@ -58,7 +38,7 @@ function Center({ s }) {
             <a className="btn" href={`tel:${s.tel}`}>
               {s.tel}
             </a>
-            <CopyButton value={s.tel} name={s.name} />
+            <CopyButton value={s.tel} name={`${s.name} 전화번호`} />
           </>
         ) : (
           <p className="no-tel">
@@ -66,6 +46,9 @@ function Center({ s }) {
             <a href={OFFICIAL_URL}>국가동물보호정보시스템에서 찾기</a>
           </p>
         )}
+        <Link className="btn btn-quiet" to={`/center/${encodeURIComponent(s.key)}`}>
+          자세히 보기
+        </Link>
       </div>
     </li>
   );
@@ -182,7 +165,7 @@ export default function Region() {
         {list.length ? (
           <ul className="centers">
             {list.map((s) => (
-              <Center key={s.key} s={s} />
+              <CenterRow key={s.key} s={s} />
             ))}
           </ul>
         ) : (
