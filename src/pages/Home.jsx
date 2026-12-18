@@ -1,9 +1,9 @@
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import RegionPicker from "../components/RegionPicker.jsx";
 import { Icon } from "../components/Art.jsx";
 import { PHOTOS } from "../data/photos.js";
 import { STATS, OFFICIAL_URL } from "../lib/data.js";
-import { useReveal, CountUp } from "../lib/motion.jsx";
+import { CountUp } from "../lib/motion.jsx";
 import { ORG, ACTIVITIES, SERVICES, ADOPT_KINDS, PROCESS, HOTEL_REGIONS, JOIN, FAQ } from "../data/org.js";
 
 const ACTIVITY_ICONS = ["shield", "heart", "home", "lifebuoy", "search", "leaf"];
@@ -39,14 +39,12 @@ function Contact({ onDark = false }) {
 }
 
 export default function Home() {
-  const scope = useRef(null);
   useEffect(() => {
     document.title = `${ORG.name} 소개`;
   }, []);
-  useReveal(scope);
 
   return (
-    <div ref={scope}>
+    <>
       <section className="hero">
         <div className="wrap hero-grid">
           <div className="hero-copy">
@@ -295,6 +293,6 @@ export default function Home() {
           <Contact onDark />
         </div>
       </section>
-    </div>
+    </>
   );
 }
