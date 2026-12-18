@@ -13,7 +13,7 @@ React + Vite (user's choice). Replaces the earlier static HTML/CSS/JS draft (ind
 Primary: the person grading the assignment, who needs to see a clear structure and a finished build. Underlying visitor the page is written for (inferred from the reference site, not yet confirmed): a pet owner who needs to hand over or adopt an animal and wants to reach a nearby center.
 
 ## Product Purpose
-Assignment: a web page that introduces an animal protection center. The reference is kanimal.org (Korea Animal Care Center, 한국 동물보육원 연합회). The link given in the assignment reads as a homepage, so the plan is to build a detail page modelled on that homepage first, then add child pages for each region's actual animal protection centers.
+Assignment: a detail page that introduces an animal protection center. Confirmed with the user: the subject is the organization on kanimal.org (한국 동물보육원 연합회, run by 유한회사 애니멀코퍼레이션, the same company as the job posting), and the page must carry the content a detail page needs (about, activities, services, process, adoption, contact), not only a directory. The reference is kanimal.org (Korea Animal Care Center, 한국 동물보육원 연합회). The link given in the assignment reads as a homepage, so the plan is to build a detail page modelled on that homepage first, then add child pages for each region's actual animal protection centers.
 
 ## Positioning
 Not decided. The page is derived from the reference site's structure, not copied from it.
